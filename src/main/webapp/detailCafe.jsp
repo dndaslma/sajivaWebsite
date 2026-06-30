@@ -208,7 +208,7 @@
         <%
             try (
                 Connection conn = DriverManager.getConnection(
-                    "jdbc:mysql://localhost:3306/sajivaa_impl", "root", "123");
+                    "jdbc:mysql://localhost:3306/sajivaa_impl", "root", "");
                 PreparedStatement ps =
                     conn.prepareStatement("SELECT nama, pesan FROM kritik_saran WHERE cafe = ?");
             ) {

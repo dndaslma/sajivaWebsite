@@ -18,8 +18,6 @@ import jakarta.servlet.http.*;
 )
 public class TambahCafeServlet extends HttpServlet {
 
-    private static final String UPLOAD_DIR = "uploads/cafe";
-
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
@@ -78,26 +76,23 @@ public class TambahCafeServlet extends HttpServlet {
             return;
         }
 
-        String uploadPath = getServletContext().getRealPath("/uploads/cafe") + File.separator + UPLOAD_DIR;
+        String uploadPath = getServletContext().getRealPath("/uploads");
         File uploadDir = new File(uploadPath);
         if (!uploadDir.exists()) uploadDir.mkdirs();
 
         for (Part part : request.getParts()) {
-            if (part.getContentType() != null && part.getSubmittedFileName() != null) {
+            if (!"foto[]".equals(part.getName())) continue;
+            if (part.getSize() == 0) continue;
 
-                String fileName = Paths.get(part.getSubmittedFileName())
-                        .getFileName().toString()
-                        .replaceAll("[^a-zA-Z0-9\\.\\-_]", "_");
+            String fileName = Paths.get(part.getSubmittedFileName())
+                    .getFileName()
+                    .toString();
 
-                if (fileName.isEmpty()) continue;
+            part.write(uploadPath + File.separator + fileName);
 
-                String filePath = uploadPath + File.separator + fileName;
-                part.write(filePath);
-
-                String dbPath = UPLOAD_DIR + "/" + fileName;
-                CafeGalleryDAO.savePhoto(idCafe, dbPath);
-            }
+            CafeGalleryDAO.savePhoto(idCafe, "uploads/" + fileName);
         }
+
 
         request.setAttribute("message", "Café berhasil ditambahkan!");
         request.getRequestDispatcher("superuser.jsp").forward(request, response);

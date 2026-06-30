@@ -192,9 +192,9 @@
                         <option value="indoor">Indoor</option>
                         <option value="outdoor">Outdoor</option>
                         <option value="romantis">Romantis</option>
-                        <option value="ramah_keluarga">Ramah Keluarga</option>
-                        <option value="untuk_bekerja">Cocok untuk Bekerja</option>
-                        <option value="untuk_sosial">Cocok untuk Aktivitas Sosial</option>
+                        <option value="ramah keluarga">Ramah Keluarga</option>
+                        <option value="cocok untuk bekerja">Cocok untuk Bekerja</option>
+                        <option value="cocok untuk aktivitas sosial">Cocok untuk Aktivitas Sosial</option>
                         <option value="hening">Hening</option>
                         <option value="alam">Alam</option>
                         <option value="instagrammable">Instagrammable</option>

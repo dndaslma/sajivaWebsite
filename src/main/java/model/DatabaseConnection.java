@@ -15,7 +15,7 @@ public class DatabaseConnection {
     public static Connection getConnection() throws SQLException {
         String jdbcURL = "jdbc:mysql://localhost:3306/sajivaa_impl";
         String dbUser = "root";
-        String dbPassword = "123";
+        String dbPassword = "";
 
         try {
             Class.forName("com.mysql.cj.jdbc.Driver"); 

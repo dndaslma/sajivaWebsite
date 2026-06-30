@@ -102,7 +102,7 @@ public class CafeDAO {
             sql.append("AND jam_operasional = ? ");
         }
         if (hasSuasana) {
-            sql.append("AND suasana = ? ");
+            sql.append("AND suasana LIKE ? ");
         }
 
         try (Connection conn = DatabaseConnection.getConnection();
@@ -119,7 +119,7 @@ public class CafeDAO {
                 ps.setString(idx++, filterJam);
             }
             if (hasSuasana) {
-                ps.setString(idx++, filterSuasana);
+                ps.setString(idx++, "%" + filterSuasana + "%");
             }
 
             try (ResultSet rs = ps.executeQuery()) {
